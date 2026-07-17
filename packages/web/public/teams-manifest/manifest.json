@@ -1,0 +1,43 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "78635f48-7a69-4b6f-9335-c9bbf2f88859",
+  "developer": {
+    "name": "Your Company",
+    "websiteUrl": "REPLACE_WITH_WEBSITE_URL",
+    "privacyUrl": "REPLACE_WITH_WEBSITE_URL/privacy",
+    "termsOfUseUrl": "REPLACE_WITH_WEBSITE_URL/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Meeting Copilot",
+    "full": "Meeting Copilot - AI Meeting Assistant"
+  },
+  "description": {
+    "short": "AI notes, Q&A and follow-ups for your Teams meetings.",
+    "full": "Meeting Copilot automatically captures your Teams meeting transcripts, lets you ask questions about anything discussed, drafts follow-up emails, and tracks action items — all inside Teams."
+  },
+  "accentColor": "#5B8CFF",
+  "staticTabs": [
+    {
+      "entityId": "meetingCopilotDashboard",
+      "name": "Dashboard",
+      "contentUrl": "REPLACE_WITH_WEBSITE_URL/dashboard",
+      "websiteUrl": "REPLACE_WITH_WEBSITE_URL/dashboard",
+      "scopes": ["personal"]
+    },
+    {
+      "entityId": "meetingCopilotChat",
+      "name": "Chat",
+      "contentUrl": "REPLACE_WITH_WEBSITE_URL/chat",
+      "websiteUrl": "REPLACE_WITH_WEBSITE_URL/chat",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["REPLACE_WITH_DOMAIN_ONLY"]
+}

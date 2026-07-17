@@ -1,0 +1,15 @@
+import { createMiddleware } from "hono/factory";
+import { auth } from "../auth";
+import type { Env } from "../types";
+
+export const authMiddleware = createMiddleware<Env>(async (c, next) => {
+  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  c.set("user", session?.user ?? null);
+  c.set("session", session?.session ?? null);
+  return next();
+});
+
+export const requireAuth = createMiddleware<Env>(async (c, next) => {
+  if (!c.get("user")) return c.json({ message: "Unauthorized" }, 401);
+  return next();
+});
